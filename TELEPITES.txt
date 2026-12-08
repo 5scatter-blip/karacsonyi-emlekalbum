@@ -1,0 +1,7 @@
+1. A GitHub-tarhelyre keruljon fel az index.html, netlify.toml, package.json es a netlify mappa.
+2. Netlifyban importald a GitHub repositoryt.
+3. Netlify Site configuration / Environment variables alatt allitsd be:
+   SITE_PASSWORD = red
+   SESSION_SECRET = sajat, veletlen, legalabb 32 karakteres titok
+4. Indits uj Deploy-t.
+A teljes albumfelulet es a kepek megtekintese is bejelentkezeshez kotott. Mindenki a red jelszoval lep be; belepes utan barki feltolthet kepeket, es mindenki ugyanazt a kozos galeriat latja.
