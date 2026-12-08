@@ -7,7 +7,7 @@ const sign=x=>createHmac('sha256',secret()).update(x).digest('hex');
 const json=(statusCode,obj)=>({statusCode,headers:{'Content-Type':'application/json','Cache-Control':'no-store'},body:JSON.stringify(obj)});
 function tokenFrom(event){const q=event.queryStringParameters||{};const auth=event.headers.authorization||'';return auth.startsWith('Bearer ')?auth.slice(7):(q.token||'')}
 function authorized(event){const t=tokenFrom(event),[id,sig]=t.split('.');if(!id||!sig||!secret())return false;try{return timingSafeEqual(Buffer.from(sig),Buffer.from(sign(id)))}catch{return false}}
-export default async event=>{const q=event.queryStringParameters||{};
+export const handler = async event=>{const q=event.queryStringParameters||{};
 if(event.httpMethod==='POST'&&q.action==='login'){if(!secret())return json(503,{error:'A Netlify SESSION_SECRET beállítása hiányzik.'});let b={};try{b=JSON.parse(event.body||'{}')}catch{}if(b.password!==password())return json(401,{error:'Hibás jelszó.'});const id=randomBytes(24).toString('hex');return json(200,{token:id+'.'+sign(id)})}
 if(!authorized(event))return json(401,{error:'Belépés szükséges.'});
 if(event.httpMethod==='GET'&&q.id){const data=await store.get(q.id,{type:'arrayBuffer'});if(!data)return{statusCode:404,body:'Not found'};const meta=await store.getMetadata(q.id);return{statusCode:200,headers:{'Content-Type':meta?.metadata?.contentType||'application/octet-stream','Cache-Control':'private, max-age=300'},body:Buffer.from(data).toString('base64'),isBase64Encoded:true}}
