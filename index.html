@@ -1,14 +1,218 @@
-<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#650d1b"><title>Boldog Karácsonyt!</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#8e1d2c,#4b0b17 55%,#21050c);color:#fff4e4;font-family:Georgia,serif}header{text-align:center;padding:35px 14px 22px}h1{font-size:clamp(30px,7vw,54px);margin:0 0 12px}header p{font-size:clamp(24px,5vw,39px);font-style:italic;color:#e4c78c;margin:0}h2{font-size:clamp(24px,5vw,36px);margin:20px 0 0}main{max-width:1100px;margin:auto;padding:10px 16px 40px}#gate{max-width:420px;margin:12vh auto;text-align:center;padding:28px 20px;background:#260711aa;border:1px solid #d6b77b;border-radius:18px}#gate input{width:100%;padding:14px;border-radius:10px;border:1px solid #d6b77b;font-size:18px;margin:14px 0}button,.pick{border:1px solid #e4c78c;background:#8c1d2b;color:white;padding:12px 20px;border-radius:28px;font-size:16px;cursor:pointer}#gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:18px}.photo{padding:8px;background:#f8eddb;box-shadow:0 7px 20px #16020899;transform:rotate(var(--tilt));cursor:zoom-in}.photo:nth-child(4n+1){border:7px double #b58b45}.photo:nth-child(4n+2){border:7px solid white}.photo:nth-child(4n+3){border:7px ridge #a72c3d}.photo:nth-child(4n){border:7px groove #d8bd83}.photo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.empty{text-align:center;padding:45px 10px}#controls{text-align:center;margin:30px 0}#fileInput{display:none}#lightbox{display:none;position:fixed;inset:0;background:#080307ed;z-index:5;align-items:center;justify-content:center;padding:18px}#lightbox img{max-width:100%;max-height:88vh;border:8px solid #fff1dc}#lightbox button{position:absolute;top:15px;right:15px}#app{display:none}#error{min-height:24px;color:#ffd2d2}footer{text-align:center;color:#e5cda9;padding:15px}</style></head><body>
-<div id="gate"><h1>Nem mindig rossz azért….</h1><p style="font-size:25px;color:#e4c78c;font-style:italic">…együtt mindig jó!</p><h2>Boldog Karácsonyt!</h2><form id="login"><input id="password" type="password" placeholder="Jelszó" autocomplete="current-password" required><button type="submit">Belépés</button></form><div id="error"></div></div>
-<div id="app"><header><h1>Nem mindig rossz azért….</h1><p>…együtt mindig jó!</p><h2>Boldog Karácsonyt!</h2></header><main><section id="gallery"></section><div id="controls"><label class="pick" for="fileInput">Képek feltöltése</label><input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><p id="status"></p><button id="logout">Kilépés</button></div></main><div id="lightbox"><button id="close">Bezárás</button><img alt="Karácsonyi fénykép"></div></div>
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#741522">
+<title>Nem mindig rossz azért…</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#741522;--deep:#430c16;--gold:#e7c78c;--paper:#fffaf0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#f5e9dd;color:#48131c;font-family:'DM Sans',sans-serif}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff8ec;padding:58px 18px 48px;background:radial-gradient(ellipse at 50% 0%,#a83a43,#791725 48%,#480c17)}
+.hero:before,.hero:after{content:"";position:absolute;top:-35px;width:210px;height:230px;opacity:.5;border-radius:50%;border:2px solid #d5b77e;box-shadow:0 0 0 9px #31563c,0 0 0 17px transparent;transform:rotate(28deg)}
+.hero:before{left:-150px}.hero:after{right:-150px;transform:scaleX(-1) rotate(28deg)}
+.hero-inner{position:relative;z-index:1;max-width:800px;margin:auto}
+h1{font:600 clamp(34px,8vw,66px)/1.13 'Playfair Display',serif;margin:0}
+h1 span{display:block;color:#f0d39a;font-size:.73em;font-style:italic;margin-top:12px}
+.greeting{font:500 clamp(22px,4vw,30px) 'Playfair Display',serif;margin:28px 0 0;color:#fff0d6}
+main{max-width:1100px;margin:auto;padding:35px 16px 55px}
+.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.photo-card{padding:10px 10px 13px;background:var(--paper);border:1px solid #d8bd8c;box-shadow:0 8px 22px #4c17151c;cursor:zoom-in;transition:transform .2s}
+.photo-card:nth-child(6n+1){border:7px double #b68b4d;transform:rotate(-1.5deg)}
+.photo-card:nth-child(6n+2){border:8px ridge #8e2632;transform:rotate(1.2deg)}
+.photo-card:nth-child(6n+3){border:6px solid #d8bd8c;outline:1px solid #9a6d37;outline-offset:-5px;transform:rotate(-.7deg)}
+.photo-card:nth-child(6n+4){border:9px groove #a43c42;transform:rotate(1.7deg)}
+.photo-card:nth-child(6n+5){border:6px double #68805c;transform:rotate(-1.1deg)}
+.photo-card:nth-child(6n){border:8px outset #c49a5e;transform:rotate(.8deg)}
+.photo-card:hover{transform:translateY(-4px) rotate(0deg)}
+.photo-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eaded0}
+.bottom{text-align:center;margin:48px 0 0}
+.upload-btn{border:0;border-radius:999px;background:linear-gradient(135deg,#f3d9a7,#d6ad6d);color:#4b1720;padding:13px 24px;font-weight:700;cursor:pointer;box-shadow:0 5px 15px #21070c35}
+.backdrop{display:none;position:fixed;inset:0;background:#21070cbb;z-index:20;padding:18px;align-items:center;justify-content:center}
+.backdrop.open{display:flex}
+.dialog{width:min(100%,420px);background:#fffaf2;border-radius:16px;padding:24px;position:relative;box-shadow:0 25px 80px #21070c66}
+.dialog input{width:100%;padding:12px;border:1px solid #d9c4b2;border-radius:9px;margin:8px 0}
+.dialog button.action{border:0;border-radius:9px;padding:12px 18px;background:var(--wine);color:white;font-weight:700;cursor:pointer}
+.dialog button.close{position:absolute;right:12px;top:8px;border:0;background:none;font-size:25px;color:#805c59;cursor:pointer}
+.status{min-height:18px;color:#a52a38;font-size:13px;margin:6px 0}
+.login-screen{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 0%,#a83a43,#791725 48%,#480c17)}
+.login-card{width:min(100%,360px);padding:30px 24px;text-align:center;background:#fff9ef;border:5px double #d4b578;box-shadow:0 20px 70px #21070c77}
+.login-card input{width:100%;padding:14px;border:1px solid #d4bd9f;border-radius:8px;margin:12px 0}
+.login-card button{width:100%;padding:13px;border:0;border-radius:8px;background:#741522;color:white;font-weight:700}
+.login-title{font:600 24px 'Playfair Display',serif;color:#741522}
+.lightbox{display:none;position:fixed;inset:0;background:#120509ed;z-index:30;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:100%;max-height:92vh;object-fit:contain;box-shadow:0 0 0 8px #f7edda,0 0 0 13px #c39b60}
+.lightbox button{position:absolute;top:12px;right:18px;border:0;background:transparent;color:white;font-size:36px;cursor:pointer}
+[hidden]{display:none!important}
+@media(max-width:700px){.album{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero{padding:52px 15px 42px}}
+@media(max-width:390px){.album{gap:10px}.photo-card{padding:7px}}
+</style>
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+  <form class="login-card" id="loginForm">
+    <div class="login-title">Nem mindig rossz azért….<br>…együtt mindig jó!</div>
+    <input id="entryPassword" type="password" placeholder="Jelszó" autocomplete="current-password" required>
+    <button type="submit">Belépés</button>
+    <div class="status" id="loginStatus" role="status"></div>
+  </form>
+</div>
+
+<div id="site" hidden>
+<header class="hero"><div class="hero-inner">
+  <h1>Nem mindig rossz azért….<span>…együtt mindig jó!</span></h1>
+  <p class="greeting">Boldog Karácsonyt!</p>
+</div></header>
+<main>
+  <section class="album" id="album" aria-live="polite"></section>
+  <div class="bottom"><button class="upload-btn" id="openUpload">＋ Képek feltöltése</button><input id="photo" type="file" accept="image/*,.heic,.heif" multiple hidden><div class="status" id="uploadStatus" role="status" aria-live="polite"></div></div>
+</main>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+  <button id="closeLightbox" aria-label="Bezárás">×</button>
+  <img id="largeImage" alt="">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script>
-let token=sessionStorage.getItem('albumSession')||'';const gate=document.querySelector('#gate'),app=document.querySelector('#app'),gallery=document.querySelector('#gallery'),error=document.querySelector('#error');
-async function api(url,opts={}){opts.headers={...(opts.headers||{}),...(token?{Authorization:'Bearer '+token}:{})};let r=await fetch('/.netlify/functions/photos'+url,opts);if(r.status===401){token='';sessionStorage.removeItem('albumSession');app.style.display='none';gate.style.display='block';throw Error('A munkamenet lejárt. Lépj be újra.')}return r}
-async function load(){let r=await api('?action=list');let d=await r.json();gallery.innerHTML='';if(!d.photos.length){gallery.innerHTML='<div class="empty"></div>';return}d.photos.forEach((p,i)=>{let f=document.createElement('div');f.className='photo';f.style.setProperty('--tilt',((i%5)-2)+'deg');let im=document.createElement('img');im.src='/.netlify/functions/photos?id='+encodeURIComponent(p.key)+'&token='+encodeURIComponent(token);im.alt='Karácsonyi emlék';im.onclick=()=>{document.querySelector('#lightbox img').src=im.src;document.querySelector('#lightbox').style.display='flex'};f.append(im);gallery.append(f)})}
-async function enter(t){token=t;sessionStorage.setItem('albumSession',token);let r=await api('?action=list');if(!r.ok)throw Error('Nem sikerült betölteni az albumot.');gate.style.display='none';app.style.display='block';await load()}
-document.querySelector('#login').onsubmit=async e=>{e.preventDefault();error.textContent='';try{let r=await fetch('/.netlify/functions/photos?action=login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.querySelector('#password').value})});let d=await r.json();if(!r.ok)throw Error(d.error||'Nem sikerült a belépés.');document.querySelector('#password').value='';await enter(d.token)}catch(x){error.textContent=x.message||'Kapcsolódási hiba.'}};
-document.querySelector('#fileInput').onchange=async e=>{let s=document.querySelector('#status');for(let file of e.target.files){s.textContent='Feltöltés…';let fd=new FormData();fd.append('file',file);try{let r=await api('?action=upload',{method:'POST',body:fd});let d=await r.json();if(!r.ok)throw Error(d.error||'Sikertelen feltöltés.')}catch(x){s.textContent=x.message;return}}s.textContent='';e.target.value='';await load()};
-document.querySelector('#logout').onclick=()=>{token='';sessionStorage.removeItem('albumSession');app.style.display='none';gate.style.display='block'};document.querySelector('#close').onclick=()=>document.querySelector('#lightbox').style.display='none';document.querySelector('#lightbox').onclick=e=>{if(e.target.id==='lightbox')e.currentTarget.style.display='none'};
-if(token)enter(token).catch(()=>{gate.style.display='block';app.style.display='none'});
-</script></body></html>
+const endpoint='/.netlify/functions/photos';
+const loginScreen=document.getElementById('loginScreen');
+const site=document.getElementById('site');
+const album=document.getElementById('album');
+const photoInput=document.getElementById('photo');
+const uploadStatus=document.getElementById('uploadStatus');
+const lightbox=document.getElementById('lightbox');
+
+async function enterWithSession(){
+  try{
+    const response=await fetch(`${endpoint}?action=list`,{credentials:'same-origin'});
+    if(response.ok){loginScreen.hidden=true;site.hidden=false;await loadPhotos();return true;}
+  }catch(e){}
+  return false;
+}
+
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const status=document.getElementById('loginStatus');
+  const button=e.currentTarget.querySelector('button');
+  button.disabled=true;status.textContent='';
+  try{
+    const response=await fetch(`${endpoint}?action=login`,{
+      method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({password:document.getElementById('entryPassword').value})
+    });
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Hibás jelszó.');
+    loginScreen.hidden=true;site.hidden=false;await loadPhotos();
+  }catch(error){status.textContent=error.message;}
+  finally{button.disabled=false;}
+});
+
+async function loadPhotos(){
+  try{
+    const response=await fetch(`${endpoint}?action=list`,{credentials:'same-origin'});
+    if(response.status===401){site.hidden=true;loginScreen.hidden=false;return;}
+    if(!response.ok)throw new Error();
+    const data=await response.json();
+    album.innerHTML='';
+    (data.photos||[]).forEach(photo=>{
+      const card=document.createElement('button');
+      card.type='button';card.className='photo-card';card.setAttribute('aria-label','Kép kinagyítása');
+      const img=document.createElement('img');
+      img.src=`${endpoint}?action=image&id=${encodeURIComponent(photo.id)}`;
+      img.alt='Karácsonyi emlék';img.loading='lazy';
+      card.append(img);
+      card.addEventListener('click',()=>openLightbox(img.src));
+      album.append(card);
+    });
+  }catch(e){album.innerHTML='';}
+}
+
+document.getElementById('openUpload').addEventListener('click',()=>photoInput.click());
+
+function loadAsImage(blob){
+  return new Promise((resolve,reject)=>{
+    const objectUrl=URL.createObjectURL(blob);
+    const image=new Image();
+    image.onload=()=>{URL.revokeObjectURL(objectUrl);resolve(image);};
+    image.onerror=()=>{URL.revokeObjectURL(objectUrl);reject(new Error('Ezt a képformátumot a telefon nem tudta megnyitni. iPhone-on válaszd a Megosztás → Beállítások → Legkompatibilisebb lehetőséget, vagy küldd JPG-ként.'));};
+    image.src=objectUrl;
+  });
+}
+
+async function prepareImage(file){
+  let source=file;
+  const fileName=(file.name||'').toLowerCase();
+  const isHeif=/image\/(heic|heif)/i.test(file.type)||/\.(heic|heif)$/.test(fileName);
+  if(isHeif){
+    if(typeof window.heic2any==='function'){
+      const converted=await window.heic2any({blob:file,toType:'image/jpeg',quality:0.86});
+      source=Array.isArray(converted)?converted[0]:converted;
+    }
+  }
+  const image=await loadAsImage(source);
+  const maxSide=2000;
+  const scale=Math.min(1,maxSide/Math.max(image.naturalWidth,image.naturalHeight));
+  const canvas=document.createElement('canvas');
+  canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
+  canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
+  const context=canvas.getContext('2d',{alpha:false});
+  context.drawImage(image,0,0,canvas.width,canvas.height);
+  let blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.84));
+  if(!blob)throw new Error('A képet nem sikerült előkészíteni. Próbáld újra.');
+  if(blob.size>4*1024*1024){
+    blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.68));
+  }
+  if(!blob||blob.size>4*1024*1024)throw new Error('Ez a kép túl nagy. Válassz kisebb felbontású képet.');
+  return blob;
+}
+
+async function blobToBase64(blob){
+  const bytes=new Uint8Array(await blob.arrayBuffer());
+  let binary='';
+  const chunk=0x8000;
+  for(let i=0;i<bytes.length;i+=chunk){binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));}
+  return btoa(binary);
+}
+
+photoInput.addEventListener('change',async()=>{
+  const files=Array.from(photoInput.files||[]);
+  if(!files.length)return;
+  const button=document.getElementById('openUpload');
+  button.disabled=true;
+  try{
+    for(let i=0;i<files.length;i++){
+      uploadStatus.textContent=files.length>1?`Kép előkészítése… (${i+1}/${files.length})`:'Kép előkészítése…';
+      const file=files[i];
+      const jpeg=await prepareImage(file);
+      const base64=await blobToBase64(jpeg);
+      uploadStatus.textContent=files.length>1?`Feltöltés… (${i+1}/${files.length})`:'Feltöltés…';
+      const response=await fetch(`${endpoint}?action=upload`,{
+        method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({name:(file.name||'kep').replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',data:base64})
+      });
+      const data=await response.json().catch(()=>({}));
+      if(!response.ok)throw new Error(data.error||'A feltöltés nem sikerült.');
+    }
+    await loadPhotos();
+    uploadStatus.textContent='Sikeres feltöltés.';
+  }catch(error){uploadStatus.textContent=error.message||'A feltöltés nem sikerült. Próbáld újra.';}
+  finally{button.disabled=false;photoInput.value='';}
+});
+
+function openLightbox(src){document.getElementById('largeImage').src=src;lightbox.classList.add('open');}
+function closeLightbox(){lightbox.classList.remove('open');document.getElementById('largeImage').src='';}
+document.getElementById('closeLightbox').addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();}});
+
+enterWithSession();
+</script>
+</body>
+</html>
