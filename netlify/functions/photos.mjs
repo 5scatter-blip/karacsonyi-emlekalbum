@@ -1,117 +1,123 @@
-import { getStore } from '@netlify/blobs';
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { getStore } from "@netlify/blobs";
+import { createHmac, timingSafeEqual, randomUUID } from "node:crypto";
 
-const store = getStore('karacsonyi-emlekalbum');
-const secret = () => process.env.SESSION_SECRET || '';
-const password = () => process.env.SITE_PASSWORD || 'red';
+const store = getStore("karacsonyi-emlekalbum");
+const MAX_FILE_SIZE = 8 * 1024 * 1024;
+const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
 
-const sign = x => createHmac('sha256', secret()).update(x).digest('hex');
-
-const json = (status, data) => new Response(JSON.stringify(data), {
-  status,
-  headers: {
-    'Content-Type': 'application/json',
-    'Cache-Control': 'no-store'
-  }
-});
-
-function tokenFrom(req, url) {
-  const auth = req.headers.get('authorization') || '';
-  return auth.startsWith('Bearer ')
-    ? auth.slice(7)
-    : (url.searchParams.get('token') || '');
+function json(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
+      ...headers
+    }
+  });
 }
 
-function authorized(req, url) {
-  const [id, sig] = tokenFrom(req, url).split('.');
-  if (!id || !sig || !secret()) return false;
+function cookieValue(request, name) {
+  const cookie = request.headers.get("cookie") || "";
+  const part = cookie.split(";").map(v => v.trim()).find(v => v.startsWith(`${name}=`));
+  return part ? decodeURIComponent(part.slice(name.length + 1)) : "";
+}
+
+function sign(value, secret) {
+  return createHmac("sha256", secret).update(value).digest("hex");
+}
+
+function validSession(request) {
+  const secret = process.env.SESSION_SECRET;
+  if (!secret) return false;
+  const token = cookieValue(request, "album_session");
+  const [expires, signature] = token.split(".");
+  if (!expires || !signature || !/^\d+$/.test(expires) || Number(expires) < Date.now()) return false;
+  const expected = sign(expires, secret);
+  const a = Buffer.from(signature);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
+async function readManifest() {
+  const raw = await store.get("manifest.json", { type: "text" });
+  if (!raw) return [];
+  try { return JSON.parse(raw); } catch { return []; }
+}
+
+export default async (request) => {
   try {
-    const expected = sign(id);
-    return sig.length === expected.length &&
-      timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
-  } catch {
-    return false;
-  }
-}
+    const url = new URL(request.url);
+    const action = url.searchParams.get("action") || "list";
 
-export default async (req) => {
-  const url = new URL(req.url);
-  const action = url.searchParams.get('action');
+    if (request.method === "POST" && action === "login") {
+      const expectedPassword = process.env.SITE_PASSWORD || "red";
+      const body = await request.json().catch(() => ({}));
+      const supplied = typeof body.password === "string" ? body.password : "";
+      const suppliedBuf = Buffer.from(supplied);
+      const expectedBuf = Buffer.from(expectedPassword);
+      const matches = suppliedBuf.length === expectedBuf.length && timingSafeEqual(suppliedBuf, expectedBuf);
+      if (!matches) return json({ error: "Hibás jelszó." }, 401);
 
-  if (req.method === 'POST' && action === 'login') {
-    if (!secret()) {
-      return json(503, { error: 'A Netlify SESSION_SECRET beállítása hiányzik.' });
-    }
-
-    let body;
-    try {
-      body = await req.json();
-    } catch {
-      return json(400, { error: 'Hibás kérés.' });
-    }
-
-    if (body.password !== password()) {
-      return json(401, { error: 'Hibás jelszó.' });
-    }
-
-    const id = randomBytes(24).toString('hex');
-    return json(200, { token: id + '.' + sign(id) });
-  }
-
-  if (!authorized(req, url)) {
-    return json(401, { error: 'Belépés szükséges.' });
-  }
-
-  if (req.method === 'GET' && url.searchParams.has('id')) {
-    const key = url.searchParams.get('id');
-    const data = await store.get(key, { type: 'arrayBuffer' });
-    if (!data) return new Response('Not found', { status: 404 });
-
-    const meta = await store.getMetadata(key);
-    return new Response(data, {
-      headers: {
-        'Content-Type': meta?.metadata?.contentType || 'application/octet-stream',
-        'Cache-Control': 'private, max-age=300'
+      if (!process.env.SESSION_SECRET) {
+        return json({ error: "A Netlify SESSION_SECRET beállítása hiányzik." }, 503);
       }
-    });
-  }
-
-  if (req.method === 'GET' && action === 'list') {
-    const result = await store.list();
-    return json(200, {
-      photos: result.blobs.map(item => ({ key: item.key }))
-    });
-  }
-
-  if (req.method === 'POST' && action === 'upload') {
-    const form = await req.formData();
-    const file = form.get('file');
-
-    if (!file || typeof file.arrayBuffer !== 'function') {
-      return json(400, { error: 'Nem található fájl.' });
+      const expires = String(Date.now() + 12 * 60 * 60 * 1000);
+      const token = `${expires}.${sign(expires, process.env.SESSION_SECRET)}`;
+      return json({ ok: true }, 200, {
+        "Set-Cookie": `album_session=${encodeURIComponent(token)}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=43200`
+      });
     }
 
-    const type = file.type || '';
-    if (!['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(type)) {
-      return json(415, { error: 'Csak JPG, PNG, WEBP vagy GIF tölthető fel.' });
+    if (!validSession(request)) return json({ error: "Jelentkezz be az album megtekintéséhez." }, 401);
+
+    if (request.method === "GET" && action === "list") {
+      const photos = await readManifest();
+      return json({ photos: photos.sort((a, b) => b.createdAt.localeCompare(a.createdAt)) });
     }
 
-    if (file.size > 8 * 1024 * 1024) {
-      return json(413, { error: 'Egy kép legfeljebb 8 MB lehet.' });
+    if (request.method === "GET" && action === "image") {
+      const id = url.searchParams.get("id");
+      if (!id || !/^[a-f0-9-]{36}$/i.test(id)) return json({ error: "Érvénytelen képazonosító." }, 400);
+      const manifest = await readManifest();
+      const photo = manifest.find(item => item.id === id);
+      if (!photo) return json({ error: "A kép nem található." }, 404);
+      const image = await store.get(`photo/${id}`, { type: "arrayBuffer" });
+      if (!image) return json({ error: "A kép nem található." }, 404);
+      return new Response(image, {
+        headers: { "Content-Type": photo.type, "Cache-Control": "private, max-age=3600" }
+      });
     }
 
-    const key = Date.now() + '-' + randomBytes(5).toString('hex');
-    await store.set(key, new Uint8Array(await file.arrayBuffer()), {
-      metadata: { contentType: type }
-    });
+    if (request.method === "POST" && action === "upload") {
+      const form = await request.formData();
+      const file = form.get("photo");
+      if (!file || typeof file.arrayBuffer !== "function") return json({ error: "Válassz ki egy képet." }, 400);
+      if (!ALLOWED_TYPES.has(file.type)) return json({ error: "JPG, PNG, WEBP vagy GIF képet tölthetsz fel." }, 415);
+      if (file.size > MAX_FILE_SIZE) return json({ error: "A kép legfeljebb 8 MB lehet." }, 413);
 
-    return json(200, { ok: true });
+      const id = randomUUID();
+      await store.set(`photo/${id}`, await file.arrayBuffer(), {
+        metadata: { contentType: file.type }
+      });
+      const manifest = await readManifest();
+      manifest.push({
+        id,
+        name: String(file.name || "Kép").slice(0, 120),
+        type: file.type,
+        size: file.size,
+        createdAt: new Date().toISOString()
+      });
+      await store.set("manifest.json", JSON.stringify(manifest), {
+        metadata: { contentType: "application/json" }
+      });
+      return json({ ok: true });
+    }
+
+    return json({ error: "Nem támogatott kérés." }, 405);
+  } catch (error) {
+    console.error("Album function error:", error);
+    return json({ error: "A művelet nem sikerült. Próbáld újra." }, 500);
   }
-
-  return json(405, { error: 'Nem támogatott kérés.' });
 };
 
-
-
-
-
+export const config = { path: "/.netlify/functions/photos" };
