@@ -8,18 +8,15 @@ const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/g
 function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-      ...headers
-    }
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", ...headers }
   });
 }
 
 function cookieValue(request, name) {
   const cookie = request.headers.get("cookie") || "";
   const part = cookie.split(";").map(v => v.trim()).find(v => v.startsWith(`${name}=`));
-  return part ? decodeURIComponent(part.slice(name.length + 1)) : "";
+  if (!part) return "";
+  try { return decodeURIComponent(part.slice(name.length + 1)); } catch { return ""; }
 }
 
 function sign(value, secret) {
@@ -57,10 +54,7 @@ export default async (request) => {
       const expectedBuf = Buffer.from(expectedPassword);
       const matches = suppliedBuf.length === expectedBuf.length && timingSafeEqual(suppliedBuf, expectedBuf);
       if (!matches) return json({ error: "Hibás jelszó." }, 401);
-
-      if (!process.env.SESSION_SECRET) {
-        return json({ error: "A Netlify SESSION_SECRET beállítása hiányzik." }, 503);
-      }
+      if (!process.env.SESSION_SECRET) return json({ error: "A Netlify SESSION_SECRET beállítása hiányzik." }, 503);
       const expires = String(Date.now() + 12 * 60 * 60 * 1000);
       const token = `${expires}.${sign(expires, process.env.SESSION_SECRET)}`;
       return json({ ok: true }, 200, {
@@ -72,7 +66,8 @@ export default async (request) => {
 
     if (request.method === "GET" && action === "list") {
       const photos = await readManifest();
-      return json({ photos: photos.sort((a, b) => b.createdAt.localeCompare(a.createdAt)) });
+      photos.sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+      return json({ photos });
     }
 
     if (request.method === "GET" && action === "image") {
@@ -83,34 +78,45 @@ export default async (request) => {
       if (!photo) return json({ error: "A kép nem található." }, 404);
       const image = await store.get(`photo/${id}`, { type: "arrayBuffer" });
       if (!image) return json({ error: "A kép nem található." }, 404);
-      return new Response(image, {
-        headers: { "Content-Type": photo.type, "Cache-Control": "private, max-age=3600" }
-      });
+      return new Response(image, { headers: { "Content-Type": photo.type, "Cache-Control": "private, max-age=3600" } });
     }
 
     if (request.method === "POST" && action === "upload") {
-      const form = await request.formData();
-      const file = form.get("photo");
-      if (!file || typeof file.arrayBuffer !== "function") return json({ error: "Válassz ki egy képet." }, 400);
-      if (!ALLOWED_TYPES.has(file.type)) return json({ error: "JPG, PNG, WEBP vagy GIF képet tölthetsz fel." }, 415);
-      if (file.size > MAX_FILE_SIZE) return json({ error: "A kép legfeljebb 8 MB lehet." }, 413);
+      let name = "Kép.jpg";
+      let type = "image/jpeg";
+      let bytes;
+      const contentType = request.headers.get("content-type") || "";
+
+      // The website sends a small JSON/base64 payload. Multipart is retained for compatibility.
+      if (contentType.includes("application/json")) {
+        const body = await request.json();
+        name = typeof body.name === "string" ? body.name.slice(0, 120) : name;
+        type = typeof body.type === "string" ? body.type : type;
+        if (typeof body.data !== "string" || !/^[A-Za-z0-9+/]*={0,2}$/.test(body.data)) {
+          return json({ error: "A kiválasztott képet nem sikerült beolvasni. Válassz ki újra egy képet." }, 400);
+        }
+        bytes = Buffer.from(body.data, "base64");
+      } else {
+        const form = await request.formData();
+        const file = form.get("photo");
+        if (!file || typeof file.arrayBuffer !== "function") {
+          return json({ error: "A telefon nem adta át a kiválasztott képet. Válaszd ki újra, majd várd meg a feltöltést." }, 400);
+        }
+        name = String(file.name || name).slice(0, 120);
+        type = file.type || type;
+        bytes = Buffer.from(await file.arrayBuffer());
+      }
+
+      if (!ALLOWED_TYPES.has(type)) return json({ error: "A kép formátuma nem támogatott. Próbáld JPG-ként feltölteni." }, 415);
+      if (!bytes || bytes.length === 0) return json({ error: "A kiválasztott kép üres vagy nem olvasható. Válassz ki másik képet." }, 400);
+      if (bytes.length > MAX_FILE_SIZE) return json({ error: "A kép legfeljebb 8 MB lehet." }, 413);
 
       const id = randomUUID();
-      await store.set(`photo/${id}`, await file.arrayBuffer(), {
-        metadata: { contentType: file.type }
-      });
+      await store.set(`photo/${id}`, bytes, { metadata: { contentType: type } });
       const manifest = await readManifest();
-      manifest.push({
-        id,
-        name: String(file.name || "Kép").slice(0, 120),
-        type: file.type,
-        size: file.size,
-        createdAt: new Date().toISOString()
-      });
-      await store.set("manifest.json", JSON.stringify(manifest), {
-        metadata: { contentType: "application/json" }
-      });
-      return json({ ok: true });
+      manifest.push({ id, name, type, size: bytes.length, createdAt: new Date().toISOString() });
+      await store.set("manifest.json", JSON.stringify(manifest), { metadata: { contentType: "application/json" } });
+      return json({ ok: true, id });
     }
 
     return json({ error: "Nem támogatott kérés." }, 405);
