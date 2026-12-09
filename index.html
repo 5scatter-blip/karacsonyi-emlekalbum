@@ -22,10 +22,10 @@ h2{font-size:clamp(24px,4vw,38px);margin:42px 0 0;font-weight:400}
 .garland{position:absolute;top:76px;left:50%;transform:translateX(-50%);width:min(570px,68%);height:44px;border-top:3px solid #e8c77d;border-radius:50%;display:flex;justify-content:space-between;padding:8px 0 0}
 .garland i{width:15px;height:15px;border-radius:50%;background:#fff3b1;box-shadow:0 0 12px 5px #ffe99b;display:block}
 .tree{position:absolute;top:105px;width:125px;height:320px;z-index:2}
-.tree.left{left:10px}.tree.right{right:10px;transform:scaleX(-1)}
+.tree.left{left:10px}.tree.right{right:10px}
 .tree svg{width:100%;height:100%;overflow:visible}
 .bauble{fill:#c71935;stroke:#ffe2d5;stroke-width:3}
-.bauble-text{fill:#fff8ed;font: bold 10px Arial,sans-serif;text-anchor:middle;dominant-baseline:middle}
+.bauble-text{fill:#fff8ed;font: bold 8px Arial,sans-serif;text-anchor:middle;dominant-baseline:middle;letter-spacing:-.25px}
 main{max-width:1100px;margin:auto;padding:28px 18px 42px}
 #gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .photo{position:relative;min-width:0;padding:8px;background:#fff9ed;box-shadow:0 7px 20px #16020844;transform:rotate(var(--tilt));cursor:zoom-in}
@@ -44,8 +44,8 @@ footer{text-align:center;color:#e5cda9;padding:15px}
 @keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
 @media(max-width:600px){
  header{min-height:390px;padding:120px 82px 35px}
- .tree{top:105px;width:72px;height:225px}
- .tree.left{left:2px}.tree.right{right:2px}
+ .tree{top:105px;width:92px;height:235px}
+ .tree.left{left:2px}.tree.right{right:2px;width:92px}
  .garland{top:62px;width:64%;height:32px}.garland i{width:10px;height:10px}
  h1{font-size:clamp(25px,6.2vw,36px)}header p{font-size:clamp(19px,4.8vw,27px)}h2{font-size:24px;margin-top:30px}
  main{padding:18px 12px 32px}#gallery{gap:13px}
@@ -63,17 +63,17 @@ footer{text-align:center;color:#e5cda9;padding:15px}
  <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
  <div class="tree left" aria-hidden="true"><svg viewBox="0 0 125 320">
   <path d="M62 4 L12 125 H39 L3 205 H42 L42 294 H82 V205 H122 L86 125 H113 Z" fill="#087044" stroke="#075535" stroke-width="3"/>
-  <circle class="bauble" cx="39" cy="106" r="17"/><text class="bauble-text" x="39" y="106">TkZs</text>
-  <circle class="bauble" cx="86" cy="154" r="17"/><text class="bauble-text" x="86" y="154">Vodafone</text>
-  <circle class="bauble" cx="39" cy="204" r="17"/><text class="bauble-text" x="39" y="204">TkZs</text>
-  <circle class="bauble" cx="86" cy="249" r="17"/><text class="bauble-text" x="86" y="249">Vodafone</text>
+  <circle class="bauble" cx="39" cy="106" r="25"/><text class="bauble-text" x="39" y="106">TkZs</text>
+  <circle class="bauble" cx="86" cy="154" r="25"/><text class="bauble-text" x="86" y="154">Vodafone</text>
+  <circle class="bauble" cx="39" cy="204" r="25"/><text class="bauble-text" x="39" y="204">TkZs</text>
+  <circle class="bauble" cx="86" cy="249" r="25"/><text class="bauble-text" x="86" y="249">Vodafone</text>
  </svg></div>
  <div class="tree right" aria-hidden="true"><svg viewBox="0 0 125 320">
   <path d="M62 4 L12 125 H39 L3 205 H42 L42 294 H82 V205 H122 L86 125 H113 Z" fill="#087044" stroke="#075535" stroke-width="3"/>
-  <circle class="bauble" cx="39" cy="106" r="17"/><text class="bauble-text" x="39" y="106">TkZs</text>
-  <circle class="bauble" cx="86" cy="154" r="17"/><text class="bauble-text" x="86" y="154">Vodafone</text>
-  <circle class="bauble" cx="39" cy="204" r="17"/><text class="bauble-text" x="39" y="204">TkZs</text>
-  <circle class="bauble" cx="86" cy="249" r="17"/><text class="bauble-text" x="86" y="249">Vodafone</text>
+  <circle class="bauble" cx="39" cy="106" r="25"/><text class="bauble-text" x="39" y="106">TkZs</text>
+  <circle class="bauble" cx="86" cy="154" r="25"/><text class="bauble-text" x="86" y="154">Vodafone</text>
+  <circle class="bauble" cx="39" cy="204" r="25"/><text class="bauble-text" x="39" y="204">TkZs</text>
+  <circle class="bauble" cx="86" cy="249" r="25"/><text class="bauble-text" x="86" y="249">Vodafone</text>
  </svg></div>
  <h1>Nem mindig rossz azért….</h1><p>…együtt mindig jó!</p><h2>Boldog Karácsonyt!</h2>
 </header>
@@ -81,22 +81,138 @@ footer{text-align:center;color:#e5cda9;padding:15px}
 <div id="lightbox"><button id="close">Bezárás</button><button class="nav prev" id="prev" aria-label="Előző kép">‹</button><img alt="Karácsonyi fénykép"><button class="nav next" id="next" aria-label="Következő kép">›</button><div id="counter"></div></div>
 </div>
 <script>
-let token=sessionStorage.getItem('albumSession')||'',photos=[],photoIndex=0;
-const gate=document.querySelector('#gate'),app=document.querySelector('#app'),gallery=document.querySelector('#gallery'),error=document.querySelector('#error'),lightbox=document.querySelector('#lightbox'),lightboxImage=lightbox.querySelector('img');
-async function api(url,opts={}){opts.headers={...(opts.headers||{}),...(token?{Authorization:'Bearer '+token}:{})};let r=await fetch('/.netlify/functions/photos'+url,opts);if(r.status===401){token='';sessionStorage.removeItem('albumSession');app.style.display='none';gate.style.display='block';throw Error('A munkamenet lejárt. Lépj be újra.')}return r}
-function showPhoto(index){if(!photos.length)return;photoIndex=(index+photos.length)%photos.length;lightboxImage.src=photos[photoIndex].src;document.querySelector('#counter').textContent=(photoIndex+1)+' / '+photos.length;lightbox.style.display='flex'}
-async function load(){let r=await api('?action=list');let d=await r.json();photos=d.photos.map(p=>({key:p.key,src:'/.netlify/functions/photos?id='+encodeURIComponent(p.key)+'&token='+encodeURIComponent(token)}));gallery.innerHTML='';if(!photos.length){gallery.innerHTML='<div class="empty">Még nincsenek feltöltött képek.</div>';return}photos.forEach((p,i)=>{let f=document.createElement('div');f.className='photo';f.style.setProperty('--tilt',((i%5)-2)+'deg');let im=document.createElement('img');im.src=p.src;im.alt='Karácsonyi emlék';im.loading='lazy';im.onclick=()=>showPhoto(i);f.append(im);gallery.append(f)})}
-async function enter(t){token=t;sessionStorage.setItem('albumSession',token);let r=await api('?action=list');if(!r.ok)throw Error('Nem sikerült betölteni az albumot.');gate.style.display='none';app.style.display='block';await load()}
-document.querySelector('#login').onsubmit=async e=>{e.preventDefault();error.textContent='';try{let r=await fetch('/.netlify/functions/photos?action=login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.querySelector('#password').value})});let d=await r.json();if(!r.ok)throw Error(d.error||'Nem sikerült a belépés.');document.querySelector('#password').value='';await enter(d.token)}catch(x){error.textContent=x.message||'Kapcsolódási hiba.'}};
-document.querySelector('#fileInput').onchange=async e=>{let s=document.querySelector('#status');for(let file of e.target.files){s.textContent='Feltöltés…';let fd=new FormData();fd.append('file',file);try{let r=await api('?action=upload',{method:'POST',body:fd});let d=await r.json();if(!r.ok)throw Error(d.error||'Sikertelen feltöltés.')}catch(x){s.textContent=x.message;return}}s.textContent='';e.target.value='';await load()};
-document.querySelector('#logout').onclick=()=>{token='';sessionStorage.removeItem('albumSession');app.style.display='none';gate.style.display='block'};
+let photos=[],photoIndex=0;
+const gate=document.querySelector('#gate'),app=document.querySelector('#app'),
+gallery=document.querySelector('#gallery'),error=document.querySelector('#error'),
+lightbox=document.querySelector('#lightbox'),lightboxImage=lightbox.querySelector('img');
+
+async function api(url,opts={}){
+  const response=await fetch('/.netlify/functions/photos'+url,{
+    ...opts,
+    credentials:'same-origin'
+  });
+  if(response.status===401 && app.style.display==='block'){
+    app.style.display='none';gate.style.display='block';
+    throw new Error('A belépés lejárt. Kérlek, lépj be újra.');
+  }
+  return response;
+}
+async function load(){
+  const response=await api('?action=list');
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error||'Nem sikerült betölteni a képeket.');
+  photos=(data.photos||[]).map(p=>({
+    id:p.id,
+    src:'/.netlify/functions/photos?action=image&id='+encodeURIComponent(p.id)
+  }));
+  gallery.innerHTML='';
+  if(!photos.length){
+    gallery.innerHTML='<div class="empty">Még nincsenek feltöltött képek.</div>';
+    return;
+  }
+  photos.forEach((photo,index)=>{
+    const frame=document.createElement('div');
+    frame.className='photo';
+    frame.style.setProperty('--tilt',((index%5)-2)+'deg');
+    const image=document.createElement('img');
+    image.src=photo.src;
+    image.alt='Karácsonyi emlék';
+    image.loading='lazy';
+    image.onerror=()=>{image.alt='A kép most nem tölthető be';};
+    image.onclick=()=>showPhoto(index);
+    frame.append(image);
+    gallery.append(frame);
+  });
+}
+function showPhoto(index){
+  if(!photos.length)return;
+  photoIndex=(index+photos.length)%photos.length;
+  lightboxImage.src=photos[photoIndex].src;
+  document.querySelector('#counter').textContent=(photoIndex+1)+' / '+photos.length;
+  lightbox.style.display='flex';
+}
+async function enter(){
+  try{
+    const response=await api('?action=list');
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Nem sikerült belépni.');
+    gate.style.display='none';
+    app.style.display='block';
+    photos=(data.photos||[]).map(p=>({id:p.id,src:'/.netlify/functions/photos?action=image&id='+encodeURIComponent(p.id)}));
+    renderPhotos();
+  }catch(e){
+    error.textContent=e.message||'Kapcsolódási hiba.';
+    gate.style.display='block';app.style.display='none';
+  }
+}
+function renderPhotos(){
+  gallery.innerHTML='';
+  if(!photos.length){gallery.innerHTML='<div class="empty">Még nincsenek feltöltött képek.</div>';return;}
+  photos.forEach((photo,index)=>{
+    const frame=document.createElement('div');frame.className='photo';
+    frame.style.setProperty('--tilt',((index%5)-2)+'deg');
+    const image=document.createElement('img');image.src=photo.src;
+    image.alt='Karácsonyi emlék';image.loading='lazy';
+    image.onclick=()=>showPhoto(index);frame.append(image);gallery.append(frame);
+  });
+}
+document.querySelector('#login').onsubmit=async event=>{
+  event.preventDefault();error.textContent='';
+  try{
+    const response=await fetch('/.netlify/functions/photos?action=login',{
+      method:'POST',credentials:'same-origin',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({password:document.querySelector('#password').value})
+    });
+    const data=await response.json();
+    if(!response.ok)throw new Error(data.error||'Hibás jelszó vagy belépési hiba.');
+    document.querySelector('#password').value='';
+    await enter();
+  }catch(e){error.textContent=e.message||'Kapcsolódási hiba.';}
+};
+document.querySelector('#fileInput').onchange=async event=>{
+  const status=document.querySelector('#status');
+  const files=Array.from(event.target.files||[]);
+  if(!files.length)return;
+  for(const file of files){
+    status.textContent='Feltöltés: '+file.name;
+    const form=new FormData();form.append('photo',file,file.name);
+    try{
+      const response=await api('?action=upload',{method:'POST',body:form});
+      const data=await response.json();
+      if(!response.ok)throw new Error(data.error||'Sikertelen feltöltés.');
+    }catch(e){status.textContent=e.message||'Sikertelen feltöltés.';event.target.value='';return;}
+  }
+  status.textContent='A képek feltöltése sikerült.';
+  event.target.value='';
+  await load();
+};
+document.querySelector('#logout').onclick=()=>{
+  // A munkamenet a szerveroldali cookie lejártáig él; az oldal visszalép a kapuhoz.
+  app.style.display='none';gate.style.display='block';
+};
 document.querySelector('#close').onclick=()=>lightbox.style.display='none';
-document.querySelector('#prev').onclick=()=>showPhoto(photoIndex-1);document.querySelector('#next').onclick=()=>showPhoto(photoIndex+1);
-lightbox.onclick=e=>{if(e.target===lightbox)lightbox.style.display='none'};
-document.addEventListener('keydown',e=>{if(lightbox.style.display==='flex'){if(e.key==='ArrowLeft')showPhoto(photoIndex-1);if(e.key==='ArrowRight')showPhoto(photoIndex+1);if(e.key==='Escape')lightbox.style.display='none'}});
-if(token)enter(token).catch(()=>{gate.style.display='block';app.style.display='none'});
-// Finom, folyamatos hóesés a teljes oldalon.
-function makeSnow(){const flake=document.createElement('span');flake.className='snow';flake.textContent=Math.random()>.5?'❄':'•';flake.style.left=Math.random()*100+'vw';flake.style.opacity=(.35+Math.random()*.6).toFixed(2);flake.style.fontSize=(7+Math.random()*10)+'px';flake.style.setProperty('--drift',(Math.random()*100-50)+'px');flake.style.animationDuration=(7+Math.random()*8)+'s';document.body.appendChild(flake);setTimeout(()=>flake.remove(),16000)}
+document.querySelector('#prev').onclick=()=>showPhoto(photoIndex-1);
+document.querySelector('#next').onclick=()=>showPhoto(photoIndex+1);
+lightbox.onclick=event=>{if(event.target===lightbox)lightbox.style.display='none';};
+document.addEventListener('keydown',event=>{
+  if(lightbox.style.display==='flex'){
+    if(event.key==='ArrowLeft')showPhoto(photoIndex-1);
+    if(event.key==='ArrowRight')showPhoto(photoIndex+1);
+    if(event.key==='Escape')lightbox.style.display='none';
+  }
+});
+// Finom hóesés a teljes oldalon.
+function makeSnow(){
+  const flake=document.createElement('span');flake.className='snow';
+  flake.textContent=Math.random()>.5?'❄':'•';
+  flake.style.left=Math.random()*100+'vw';
+  flake.style.opacity=(.35+Math.random()*.6).toFixed(2);
+  flake.style.fontSize=(7+Math.random()*10)+'px';
+  flake.style.setProperty('--drift',(Math.random()*100-50)+'px');
+  flake.style.animationDuration=(7+Math.random()*8)+'s';
+  document.body.appendChild(flake);setTimeout(()=>flake.remove(),16000);
+}
 setInterval(makeSnow,260);for(let i=0;i<24;i++)setTimeout(makeSnow,i*90);
 </script>
 </body>
