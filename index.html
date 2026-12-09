@@ -89,13 +89,9 @@ const photoInput=document.getElementById('photo');
 const uploadStatus=document.getElementById('uploadStatus');
 const lightbox=document.getElementById('lightbox');
 
-async function enterWithSession(){
-  try{
-    const response=await fetch(`${endpoint}?action=list`,{credentials:'same-origin'});
-    if(response.ok){loginScreen.hidden=true;site.hidden=false;await loadPhotos();return true;}
-  }catch(e){}
-  return false;
-}
+// Minden új oldalmegnyitáskor kérjük a jelszót.
+loginScreen.hidden=false;
+site.hidden=true;
 
 document.getElementById('loginForm').addEventListener('submit',async e=>{
   e.preventDefault();
@@ -126,7 +122,7 @@ async function loadPhotos(){
       card.type='button';card.className='photo-card';card.setAttribute('aria-label','Kép kinagyítása');
       const img=document.createElement('img');
       img.src=`${endpoint}?action=image&id=${encodeURIComponent(photo.id)}`;
-      img.alt='Karácsonyi emlék';img.loading='lazy';
+      img.alt='Karácsonyi emlék';img.loading='lazy';img.decoding='async';
       card.append(img);
       card.addEventListener('click',()=>openLightbox(img.src));
       album.append(card);
@@ -212,7 +208,6 @@ document.getElementById('closeLightbox').addEventListener('click',closeLightbox)
 lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();}});
 
-enterWithSession();
 </script>
 </body>
 </html>
