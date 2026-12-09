@@ -2,223 +2,102 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#741522">
-<title>Nem mindig rossz azért…</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#650d1b">
+<title>Boldog Karácsonyt!</title>
 <style>
-:root{--wine:#741522;--deep:#430c16;--gold:#e7c78c;--paper:#fffaf0}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#f5e9dd;color:#48131c;font-family:'DM Sans',sans-serif}
-.hero{position:relative;overflow:hidden;text-align:center;color:#fff8ec;padding:58px 18px 48px;background:radial-gradient(ellipse at 50% 0%,#a83a43,#791725 48%,#480c17)}
-.hero:before,.hero:after{content:"";position:absolute;top:-35px;width:210px;height:230px;opacity:.5;border-radius:50%;border:2px solid #d5b77e;box-shadow:0 0 0 9px #31563c,0 0 0 17px transparent;transform:rotate(28deg)}
-.hero:before{left:-150px}.hero:after{right:-150px;transform:scaleX(-1) rotate(28deg)}
-.hero-inner{position:relative;z-index:2;max-width:800px;margin:auto}
-.garland{height:34px;max-width:560px;margin:0 auto 18px;position:relative;border-top:3px solid #d9b66f;border-radius:50%;filter:drop-shadow(0 0 5px #ffe7a4)}
-.garland:before{content:'';position:absolute;left:0;right:0;top:-3px;height:24px;background:radial-gradient(circle at 5% 12px,#fff8c7 0 4px,transparent 5px),radial-gradient(circle at 17% 15px,#ffdf69 0 4px,transparent 5px),radial-gradient(circle at 29% 18px,#fff8c7 0 4px,transparent 5px),radial-gradient(circle at 41% 20px,#ffdf69 0 4px,transparent 5px),radial-gradient(circle at 53% 20px,#fff8c7 0 4px,transparent 5px),radial-gradient(circle at 65% 18px,#ffdf69 0 4px,transparent 5px),radial-gradient(circle at 77% 15px,#fff8c7 0 4px,transparent 5px),radial-gradient(circle at 89% 12px,#ffdf69 0 4px,transparent 5px),radial-gradient(circle at 98% 10px,#fff8c7 0 4px,transparent 5px);filter:drop-shadow(0 0 7px #ffeaa0)}
-.side-tree{position:absolute;z-index:1;top:76px;width:clamp(54px,12vw,112px);height:210px;pointer-events:none;filter:drop-shadow(0 5px 8px #21070c66)}
-.side-tree.left{left:5px}.side-tree.right{right:5px}
-.side-tree:before{content:' ';position:absolute;inset:0;background:linear-gradient(135deg,#47764a,#17472f 65%,#0d3022);clip-path:polygon(50% 0,68% 23%,60% 23%,82% 48%,70% 48%,100% 78%,61% 78%,61% 100%,39% 100%,39% 78%,0 78%,30% 48%,18% 48%,40% 23%,32% 23%);border:1px solid #d6b36f}
-.side-tree:after{content:'TkZs     Vodafone\A Vodafone    TkZs\A TkZs     Vodafone';white-space:pre;position:absolute;inset:35px 5px 30px;text-align:center;line-height:37px;font:700 clamp(6px,1.3vw,10px) 'DM Sans',sans-serif;color:#fff4dc;text-shadow:0 1px 3px #4b0008;background:radial-gradient(circle at 28% 12%,#b8172d 0 9px,#e6a3a0 10px 11px,transparent 12px),radial-gradient(circle at 70% 35%,#b8172d 0 9px,#e6a3a0 10px 11px,transparent 12px),radial-gradient(circle at 30% 62%,#b8172d 0 9px,#e6a3a0 10px 11px,transparent 12px),radial-gradient(circle at 72% 85%,#b8172d 0 9px,#e6a3a0 10px 11px,transparent 12px)}
-h1{font:600 clamp(34px,8vw,66px)/1.13 'Playfair Display',serif;margin:0}
-h1 span{display:block;color:#f0d39a;font-size:.73em;font-style:italic;margin-top:12px}
-.greeting{font:500 clamp(22px,4vw,30px) 'Playfair Display',serif;margin:28px 0 0;color:#fff0d6}
-main{max-width:1100px;margin:auto;padding:35px 16px 55px}
-.album{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.photo-card{position:relative;display:block;width:100%;padding:10px 10px 13px;background:var(--paper);border:7px double #b68b4d;box-shadow:0 8px 22px #4c17151c;cursor:zoom-in;transition:transform .2s;overflow:visible}
-.photo-card.frame-snowman{border:8px ridge #9eb9c4;background:#f7fcff;transform:rotate(-1.2deg)}
-.photo-card.frame-santa{border:9px ridge #b51e32;background:#fff6ee;transform:rotate(1.1deg)}
-.photo-card.frame-angel{border:7px double #e3c77d;background:#fffaf0;outline:2px solid #fff;outline-offset:-5px;transform:rotate(-.7deg)}
-.photo-card.frame-pine{border:8px groove #47734c;background:#f6fff4;transform:rotate(1.4deg)}
-.photo-card.frame-snowflake{border:8px outset #9abbd1;background:#f4fbff;transform:rotate(-1deg)}
-.photo-card.frame-candy{border:9px solid #c12a3d;background:repeating-linear-gradient(45deg,#fff 0 8px,#f6d5d4 8px 12px);transform:rotate(.8deg)}
-.photo-card:before{position:absolute;z-index:2;top:-15px;left:-9px;font-size:23px;line-height:1;text-shadow:0 2px 3px #2b0a0a88;pointer-events:none}
-.photo-card.frame-snowman:before{content:'☃️'}.photo-card.frame-santa:before{content:'🎅'}.photo-card.frame-angel:before{content:'👼'}.photo-card.frame-pine:before{content:'🎄'}.photo-card.frame-snowflake:before{content:'❄️'}.photo-card.frame-candy:before{content:'🎀'}
-.photo-card.stamped:after{content:'Velünk nem\A baszik ki senki';white-space:pre;position:absolute;z-index:3;right:-7px;bottom:8px;padding:5px 6px;background:#fff0d5;color:#8e1827;border:2px solid #a51d30;box-shadow:0 2px 5px #24060a66;font:700 8px/1.05 'DM Sans',sans-serif;transform:rotate(-8deg);text-align:center;pointer-events:none}
-.photo-card:hover{transform:translateY(-4px) rotate(0deg)}
-.photo-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#eaded0}
-.bottom{text-align:center;margin:48px 0 0}
-.upload-btn{border:0;border-radius:999px;background:linear-gradient(135deg,#f3d9a7,#d6ad6d);color:#4b1720;padding:13px 24px;font-weight:700;cursor:pointer;box-shadow:0 5px 15px #21070c35}
-.backdrop{display:none;position:fixed;inset:0;background:#21070cbb;z-index:20;padding:18px;align-items:center;justify-content:center}
-.backdrop.open{display:flex}
-.dialog{width:min(100%,420px);background:#fffaf2;border-radius:16px;padding:24px;position:relative;box-shadow:0 25px 80px #21070c66}
-.dialog input{width:100%;padding:12px;border:1px solid #d9c4b2;border-radius:9px;margin:8px 0}
-.dialog button.action{border:0;border-radius:9px;padding:12px 18px;background:var(--wine);color:white;font-weight:700;cursor:pointer}
-.dialog button.close{position:absolute;right:12px;top:8px;border:0;background:none;font-size:25px;color:#805c59;cursor:pointer}
-.status{min-height:18px;color:#a52a38;font-size:13px;margin:6px 0}
-.login-screen{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 50% 0%,#a83a43,#791725 48%,#480c17)}
-.login-card{width:min(100%,360px);padding:30px 24px;text-align:center;background:#fff9ef;border:5px double #d4b578;box-shadow:0 20px 70px #21070c77}
-.login-card input{width:100%;padding:14px;border:1px solid #d4bd9f;border-radius:8px;margin:12px 0}
-.login-card button{width:100%;padding:13px;border:0;border-radius:8px;background:#741522;color:white;font-weight:700}
-.login-title{font:600 24px 'Playfair Display',serif;color:#741522}
-.lightbox{display:none;position:fixed;inset:0;background:#120509ed;z-index:30;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
-.lightbox.open{display:flex}
-.lightbox img{max-width:100%;max-height:92vh;object-fit:contain;box-shadow:0 0 0 8px #f7edda,0 0 0 13px #c39b60}
-.lightbox button{position:absolute;top:12px;right:18px;border:0;background:transparent;color:white;font-size:36px;cursor:pointer}
-[hidden]{display:none!important}
-@media(max-width:700px){.album{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.hero{padding:48px 15px 42px}.side-tree{top:68px;height:168px;width:58px}.side-tree:after{font-size:6px;line-height:29px;inset:28px 2px 22px}.garland{max-width:75%;margin-bottom:13px}}
-@media(max-width:390px){.album{gap:10px}.photo-card{padding:7px}}
+:root{--cream:#fff4e4;--gold:#e4c78c}
+body{margin:0;min-height:100vh;background:#f5eadc;color:var(--cream);font-family:Georgia,serif;overflow-x:hidden}
+#gate{max-width:420px;margin:12vh auto;text-align:center;padding:28px 20px;background:#260711;border:1px solid #d6b77b;border-radius:18px;color:var(--cream)}
+#gate input{width:100%;padding:14px;border-radius:10px;border:1px solid #d6b77b;font-size:18px;margin:14px 0}
+button,.pick{border:1px solid var(--gold);background:#8c1d2b;color:white;padding:12px 20px;border-radius:28px;font-size:16px;cursor:pointer}
+#app{display:none}
+header{position:relative;isolation:isolate;overflow:hidden;text-align:center;min-height:520px;padding:145px 120px 55px;background:radial-gradient(ellipse at 50% 25%,#9b2535 0,#741323 52%,#4b0b17 100%);display:flex;flex-direction:column;align-items:center;justify-content:center}
+header:before,header:after{content:"";position:absolute;z-index:-1;top:-55px;width:130px;height:420px;border:7px solid #a68b69;border-radius:50%;opacity:.55}
+header:before{left:-65px}header:after{right:-65px}
+h1{font-size:clamp(30px,5.6vw,58px);line-height:1.13;margin:0 0 16px;max-width:850px}
+header p{font-size:clamp(23px,4.2vw,40px);font-style:italic;color:var(--gold);margin:0}
+h2{font-size:clamp(24px,4vw,38px);margin:42px 0 0;font-weight:400}
+.garland{position:absolute;top:76px;left:50%;transform:translateX(-50%);width:min(570px,68%);height:44px;border-top:3px solid #e8c77d;border-radius:50%;display:flex;justify-content:space-between;padding:8px 0 0}
+.garland i{width:15px;height:15px;border-radius:50%;background:#fff3b1;box-shadow:0 0 12px 5px #ffe99b;display:block}
+.tree{position:absolute;top:105px;width:125px;height:320px;z-index:2}
+.tree.left{left:10px}.tree.right{right:10px;transform:scaleX(-1)}
+.tree svg{width:100%;height:100%;overflow:visible}
+.bauble{fill:#c71935;stroke:#ffe2d5;stroke-width:3}
+.bauble-text{fill:#fff8ed;font: bold 10px Arial,sans-serif;text-anchor:middle;dominant-baseline:middle}
+main{max-width:1100px;margin:auto;padding:28px 18px 42px}
+#gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.photo{position:relative;min-width:0;padding:8px;background:#fff9ed;box-shadow:0 7px 20px #16020844;transform:rotate(var(--tilt));cursor:zoom-in}
+.photo:nth-child(4n+1){border:7px double #b58b45}.photo:nth-child(4n+2){border:7px solid #b7dff0}.photo:nth-child(4n+3){border:7px ridge #a72c3d}.photo:nth-child(4n){border:7px groove #58a875}
+.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.empty{text-align:center;padding:45px 10px;color:#6b2630;grid-column:1/-1}
+#controls{text-align:center;margin:30px 0;color:#6b2630}
+#fileInput{display:none}#status{min-height:24px}#error{min-height:24px;color:#ffd2d2}
+#lightbox{display:none;position:fixed;inset:0;background:#080307ed;z-index:20;align-items:center;justify-content:center;padding:64px 64px 28px}
+#lightbox img{max-width:100%;max-height:calc(100vh - 105px);object-fit:contain;border:8px solid #fff1dc}
+#lightbox button{position:absolute;z-index:2}
+#close{top:14px;right:14px}.nav{top:50%;transform:translateY(-50%);font-size:28px;padding:12px 17px;background:#7d1728cc}.nav.prev{left:12px}.nav.next{right:12px}
+#counter{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);color:white;font:14px Arial,sans-serif}
+footer{text-align:center;color:#e5cda9;padding:15px}
+.snow{position:fixed;top:-12px;z-index:10;pointer-events:none;color:#fff;font-size:12px;text-shadow:0 0 5px white;animation:fall linear forwards}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(360deg)}}
+@media(max-width:600px){
+ header{min-height:390px;padding:120px 82px 35px}
+ .tree{top:105px;width:72px;height:225px}
+ .tree.left{left:2px}.tree.right{right:2px}
+ .garland{top:62px;width:64%;height:32px}.garland i{width:10px;height:10px}
+ h1{font-size:clamp(25px,6.2vw,36px)}header p{font-size:clamp(19px,4.8vw,27px)}h2{font-size:24px;margin-top:30px}
+ main{padding:18px 12px 32px}#gallery{gap:13px}
+ .photo{padding:5px;border-width:5px!important}.photo img{aspect-ratio:1/1}
+ #lightbox{padding:62px 12px 42px}#lightbox img{max-width:100%;max-height:calc(100vh - 125px);border-width:5px}
+ .nav.prev{left:8px}.nav.next{right:8px}.nav{font-size:22px;padding:10px 13px}
+}
+@media(min-width:850px){#gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
-<div class="login-screen" id="loginScreen">
-  <form class="login-card" id="loginForm">
-    <div class="login-title">Nem mindig rossz azért….<br>…együtt mindig jó!</div>
-    <input id="entryPassword" type="password" placeholder="Jelszó" autocomplete="current-password" required>
-    <button type="submit">Belépés</button>
-    <div class="status" id="loginStatus" role="status"></div>
-  </form>
+<div id="gate"><h1>Nem mindig rossz azért….</h1><p style="font-size:25px;color:#e4c78c;font-style:italic">…együtt mindig jó!</p><h2>Boldog Karácsonyt!</h2><form id="login"><input id="password" type="password" placeholder="Jelszó" autocomplete="current-password" required><button type="submit">Belépés</button></form><div id="error"></div></div>
+<div id="app">
+<header>
+ <div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <div class="tree left" aria-hidden="true"><svg viewBox="0 0 125 320">
+  <path d="M62 4 L12 125 H39 L3 205 H42 L42 294 H82 V205 H122 L86 125 H113 Z" fill="#087044" stroke="#075535" stroke-width="3"/>
+  <circle class="bauble" cx="39" cy="106" r="17"/><text class="bauble-text" x="39" y="106">TkZs</text>
+  <circle class="bauble" cx="86" cy="154" r="17"/><text class="bauble-text" x="86" y="154">Vodafone</text>
+  <circle class="bauble" cx="39" cy="204" r="17"/><text class="bauble-text" x="39" y="204">TkZs</text>
+  <circle class="bauble" cx="86" cy="249" r="17"/><text class="bauble-text" x="86" y="249">Vodafone</text>
+ </svg></div>
+ <div class="tree right" aria-hidden="true"><svg viewBox="0 0 125 320">
+  <path d="M62 4 L12 125 H39 L3 205 H42 L42 294 H82 V205 H122 L86 125 H113 Z" fill="#087044" stroke="#075535" stroke-width="3"/>
+  <circle class="bauble" cx="39" cy="106" r="17"/><text class="bauble-text" x="39" y="106">TkZs</text>
+  <circle class="bauble" cx="86" cy="154" r="17"/><text class="bauble-text" x="86" y="154">Vodafone</text>
+  <circle class="bauble" cx="39" cy="204" r="17"/><text class="bauble-text" x="39" y="204">TkZs</text>
+  <circle class="bauble" cx="86" cy="249" r="17"/><text class="bauble-text" x="86" y="249">Vodafone</text>
+ </svg></div>
+ <h1>Nem mindig rossz azért….</h1><p>…együtt mindig jó!</p><h2>Boldog Karácsonyt!</h2>
+</header>
+<main><section id="gallery"></section><div id="controls"><label class="pick" for="fileInput">Képek feltöltése</label><input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple><p id="status"></p><button id="logout">Kilépés</button></div></main>
+<div id="lightbox"><button id="close">Bezárás</button><button class="nav prev" id="prev" aria-label="Előző kép">‹</button><img alt="Karácsonyi fénykép"><button class="nav next" id="next" aria-label="Következő kép">›</button><div id="counter"></div></div>
 </div>
-
-<div id="site" hidden>
-<header class="hero"><div class="side-tree left" aria-hidden="true"></div><div class="side-tree right" aria-hidden="true"></div><div class="hero-inner">
-  <div class="garland" aria-hidden="true"></div><h1>Nem mindig rossz azért….<span>…együtt mindig jó!</span></h1>
-  <p class="greeting">Boldog Karácsonyt!</p>
-</div></header>
-<main>
-  <section class="album" id="album" aria-live="polite"></section>
-  <div class="bottom"><button class="upload-btn" id="openUpload">＋ Képek feltöltése</button><input id="photo" type="file" accept="image/*,.heic,.heif" multiple hidden><div class="status" id="uploadStatus" role="status" aria-live="polite"></div></div>
-</main>
-</div>
-
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-  <button id="closeLightbox" aria-label="Bezárás">×</button>
-  <img id="largeImage" alt="">
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js"></script>
 <script>
-const endpoint='/.netlify/functions/photos';
-const loginScreen=document.getElementById('loginScreen');
-const site=document.getElementById('site');
-const album=document.getElementById('album');
-const photoInput=document.getElementById('photo');
-const uploadStatus=document.getElementById('uploadStatus');
-const lightbox=document.getElementById('lightbox');
-
-// Minden új oldalmegnyitáskor kérjük a jelszót.
-loginScreen.hidden=false;
-site.hidden=true;
-
-document.getElementById('loginForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const status=document.getElementById('loginStatus');
-  const button=e.currentTarget.querySelector('button');
-  button.disabled=true;status.textContent='';
-  try{
-    const response=await fetch(`${endpoint}?action=login`,{
-      method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({password:document.getElementById('entryPassword').value})
-    });
-    const data=await response.json();
-    if(!response.ok)throw new Error(data.error||'Hibás jelszó.');
-    loginScreen.hidden=true;site.hidden=false;await loadPhotos();
-  }catch(error){status.textContent=error.message;}
-  finally{button.disabled=false;}
-});
-
-async function loadPhotos(){
-  try{
-    const response=await fetch(`${endpoint}?action=list`,{credentials:'same-origin'});
-    if(response.status===401){site.hidden=true;loginScreen.hidden=false;return;}
-    if(!response.ok)throw new Error();
-    const data=await response.json();
-    album.innerHTML='';
-    const frameTypes=['frame-snowman','frame-santa','frame-angel','frame-pine','frame-snowflake','frame-candy'];
-    const frameOrder=[];for(let i=0;i<(data.photos||[]).length;i++){if(i%frameTypes.length===0){const shuffled=[...frameTypes];for(let j=shuffled.length-1;j>0;j--){const k=Math.floor(Math.random()*(j+1));[shuffled[j],shuffled[k]]=[shuffled[k],shuffled[j]];}frameOrder.push(...shuffled);}}
-    (data.photos||[]).forEach((photo,index)=>{
-      const card=document.createElement('button');
-      card.type='button';card.className='photo-card '+frameOrder[index];if(Math.random()<0.22)card.classList.add('stamped');card.setAttribute('aria-label','Kép kinagyítása');
-      const img=document.createElement('img');
-      img.src=`${endpoint}?action=image&id=${encodeURIComponent(photo.id)}`;
-      img.alt='Karácsonyi emlék';img.loading='lazy';img.decoding='async';
-      card.append(img);
-      card.addEventListener('click',()=>openLightbox(img.src));
-      album.append(card);
-    });
-  }catch(e){album.innerHTML='';}
-}
-
-document.getElementById('openUpload').addEventListener('click',()=>photoInput.click());
-
-function loadAsImage(blob){
-  return new Promise((resolve,reject)=>{
-    const objectUrl=URL.createObjectURL(blob);
-    const image=new Image();
-    image.onload=()=>{URL.revokeObjectURL(objectUrl);resolve(image);};
-    image.onerror=()=>{URL.revokeObjectURL(objectUrl);reject(new Error('Ezt a képformátumot a telefon nem tudta megnyitni. iPhone-on válaszd a Megosztás → Beállítások → Legkompatibilisebb lehetőséget, vagy küldd JPG-ként.'));};
-    image.src=objectUrl;
-  });
-}
-
-async function prepareImage(file){
-  let source=file;
-  const fileName=(file.name||'').toLowerCase();
-  const isHeif=/image\/(heic|heif)/i.test(file.type)||/\.(heic|heif)$/.test(fileName);
-  if(isHeif){
-    if(typeof window.heic2any==='function'){
-      const converted=await window.heic2any({blob:file,toType:'image/jpeg',quality:0.86});
-      source=Array.isArray(converted)?converted[0]:converted;
-    }
-  }
-  const image=await loadAsImage(source);
-  const maxSide=2000;
-  const scale=Math.min(1,maxSide/Math.max(image.naturalWidth,image.naturalHeight));
-  const canvas=document.createElement('canvas');
-  canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));
-  canvas.height=Math.max(1,Math.round(image.naturalHeight*scale));
-  const context=canvas.getContext('2d',{alpha:false});
-  context.drawImage(image,0,0,canvas.width,canvas.height);
-  let blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.84));
-  if(!blob)throw new Error('A képet nem sikerült előkészíteni. Próbáld újra.');
-  if(blob.size>4*1024*1024){
-    blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.68));
-  }
-  if(!blob||blob.size>4*1024*1024)throw new Error('Ez a kép túl nagy. Válassz kisebb felbontású képet.');
-  return blob;
-}
-
-async function blobToBase64(blob){
-  const bytes=new Uint8Array(await blob.arrayBuffer());
-  let binary='';
-  const chunk=0x8000;
-  for(let i=0;i<bytes.length;i+=chunk){binary+=String.fromCharCode(...bytes.subarray(i,i+chunk));}
-  return btoa(binary);
-}
-
-photoInput.addEventListener('change',async()=>{
-  const files=Array.from(photoInput.files||[]);
-  if(!files.length)return;
-  const button=document.getElementById('openUpload');
-  button.disabled=true;
-  try{
-    for(let i=0;i<files.length;i++){
-      uploadStatus.textContent=files.length>1?`Kép előkészítése… (${i+1}/${files.length})`:'Kép előkészítése…';
-      const file=files[i];
-      const jpeg=await prepareImage(file);
-      const base64=await blobToBase64(jpeg);
-      uploadStatus.textContent=files.length>1?`Feltöltés… (${i+1}/${files.length})`:'Feltöltés…';
-      const response=await fetch(`${endpoint}?action=upload`,{
-        method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({name:(file.name||'kep').replace(/\.[^.]+$/,'')+'.jpg',type:'image/jpeg',data:base64})
-      });
-      const data=await response.json().catch(()=>({}));
-      if(!response.ok)throw new Error(data.error||'A feltöltés nem sikerült.');
-    }
-    await loadPhotos();
-    uploadStatus.textContent='Sikeres feltöltés.';
-  }catch(error){uploadStatus.textContent=error.message||'A feltöltés nem sikerült. Próbáld újra.';}
-  finally{button.disabled=false;photoInput.value='';}
-});
-
-function openLightbox(src){document.getElementById('largeImage').src=src;lightbox.classList.add('open');}
-function closeLightbox(){lightbox.classList.remove('open');document.getElementById('largeImage').src='';}
-document.getElementById('closeLightbox').addEventListener('click',closeLightbox);
-lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();}});
-
+let token=sessionStorage.getItem('albumSession')||'',photos=[],photoIndex=0;
+const gate=document.querySelector('#gate'),app=document.querySelector('#app'),gallery=document.querySelector('#gallery'),error=document.querySelector('#error'),lightbox=document.querySelector('#lightbox'),lightboxImage=lightbox.querySelector('img');
+async function api(url,opts={}){opts.headers={...(opts.headers||{}),...(token?{Authorization:'Bearer '+token}:{})};let r=await fetch('/.netlify/functions/photos'+url,opts);if(r.status===401){token='';sessionStorage.removeItem('albumSession');app.style.display='none';gate.style.display='block';throw Error('A munkamenet lejárt. Lépj be újra.')}return r}
+function showPhoto(index){if(!photos.length)return;photoIndex=(index+photos.length)%photos.length;lightboxImage.src=photos[photoIndex].src;document.querySelector('#counter').textContent=(photoIndex+1)+' / '+photos.length;lightbox.style.display='flex'}
+async function load(){let r=await api('?action=list');let d=await r.json();photos=d.photos.map(p=>({key:p.key,src:'/.netlify/functions/photos?id='+encodeURIComponent(p.key)+'&token='+encodeURIComponent(token)}));gallery.innerHTML='';if(!photos.length){gallery.innerHTML='<div class="empty">Még nincsenek feltöltött képek.</div>';return}photos.forEach((p,i)=>{let f=document.createElement('div');f.className='photo';f.style.setProperty('--tilt',((i%5)-2)+'deg');let im=document.createElement('img');im.src=p.src;im.alt='Karácsonyi emlék';im.loading='lazy';im.onclick=()=>showPhoto(i);f.append(im);gallery.append(f)})}
+async function enter(t){token=t;sessionStorage.setItem('albumSession',token);let r=await api('?action=list');if(!r.ok)throw Error('Nem sikerült betölteni az albumot.');gate.style.display='none';app.style.display='block';await load()}
+document.querySelector('#login').onsubmit=async e=>{e.preventDefault();error.textContent='';try{let r=await fetch('/.netlify/functions/photos?action=login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.querySelector('#password').value})});let d=await r.json();if(!r.ok)throw Error(d.error||'Nem sikerült a belépés.');document.querySelector('#password').value='';await enter(d.token)}catch(x){error.textContent=x.message||'Kapcsolódási hiba.'}};
+document.querySelector('#fileInput').onchange=async e=>{let s=document.querySelector('#status');for(let file of e.target.files){s.textContent='Feltöltés…';let fd=new FormData();fd.append('file',file);try{let r=await api('?action=upload',{method:'POST',body:fd});let d=await r.json();if(!r.ok)throw Error(d.error||'Sikertelen feltöltés.')}catch(x){s.textContent=x.message;return}}s.textContent='';e.target.value='';await load()};
+document.querySelector('#logout').onclick=()=>{token='';sessionStorage.removeItem('albumSession');app.style.display='none';gate.style.display='block'};
+document.querySelector('#close').onclick=()=>lightbox.style.display='none';
+document.querySelector('#prev').onclick=()=>showPhoto(photoIndex-1);document.querySelector('#next').onclick=()=>showPhoto(photoIndex+1);
+lightbox.onclick=e=>{if(e.target===lightbox)lightbox.style.display='none'};
+document.addEventListener('keydown',e=>{if(lightbox.style.display==='flex'){if(e.key==='ArrowLeft')showPhoto(photoIndex-1);if(e.key==='ArrowRight')showPhoto(photoIndex+1);if(e.key==='Escape')lightbox.style.display='none'}});
+if(token)enter(token).catch(()=>{gate.style.display='block';app.style.display='none'});
+// Finom, folyamatos hóesés a teljes oldalon.
+function makeSnow(){const flake=document.createElement('span');flake.className='snow';flake.textContent=Math.random()>.5?'❄':'•';flake.style.left=Math.random()*100+'vw';flake.style.opacity=(.35+Math.random()*.6).toFixed(2);flake.style.fontSize=(7+Math.random()*10)+'px';flake.style.setProperty('--drift',(Math.random()*100-50)+'px');flake.style.animationDuration=(7+Math.random()*8)+'s';document.body.appendChild(flake);setTimeout(()=>flake.remove(),16000)}
+setInterval(makeSnow,260);for(let i=0;i<24;i++)setTimeout(makeSnow,i*90);
 </script>
 </body>
 </html>
